@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiet Birds | DevBlog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header id="home">
+        <h1>Quiet Birds | DevBlog</h1>
+        <p>Блог о разработке компьютерных игр</p>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#articles">Публикации</a></li>
+                <li><a href="#about">О студии</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <!-- Переключатель темы оформления -->
+        <button id="themeToggle" type="button">
+            Тёмная тема
+        </button>
+
+    </header>
+
+    <!-- Основное содержимое -->
+    <main>
+
+
+        <!-- Раздел публикаций -->
+        <section id="articles">
+            <h2>Дневник разработки</h2>
+
+            <!-- Поле живого поиска -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск публикаций..." aria-label="Поиск публикаций">
+            </div>
+
+            <!-- Контейнер публикаций -->
+            <div id="postsContainer"></div>
+
+        </section>
+
+
+
+        <!-- Боковая панель -->
+        <aside id="about">
+            <h2>О студии</h2>
+
+            <p>
+                Quiet Birds — независимый творческий проект,
+                посвящённый разработке компьютерных игр.
+            </p>
+
+            <h3>Темы блога</h3>
+
+            <ul>
+                <li>Разработка игр</li>
+                <li>Unreal Engine</li>
+                <li>Игровой дизайн</li>
+                <li>Проектирование уровней</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer id="contacts">
+        <p>© 2026 Quiet Birds</p>
+        <p>Учебный проект по дисциплине «Веб-технологии»</p>
+        <p><a href="#home">Вернуться наверх</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
