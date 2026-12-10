@@ -364,3 +364,60 @@ body.dark-theme #searchInput {
     color: #ffffff;
     border-color: #34465c;
 }
+/* 17 | ФОРМА ДОБАВЛЕНИЯ ПУБЛИКАЦИЙ */
+
+.article-form {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #dce2e9;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.submit-btn {
+    background-color: #192638;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #34465c;
+}
+
+/* 18 | ТЁМНАЯ ТЕМА ФОРМЫ */
+
+body.dark-theme .article-form {
+    background-color: #192638;
+    border-color: #34465c;
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group textarea {
+    background-color: #111923;
+    color: #ffffff;
+    border-color: #34465c;
+}

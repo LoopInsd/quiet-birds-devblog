@@ -1,6 +1,6 @@
 /* 01 | МАССИВ ПУБЛИКАЦИЙ */
 
-const initialArticles = [
+let initialArticles = [
     {
         id: 1,
         title: 'DIRECTIVE ONE — первые шаги',
@@ -47,7 +47,29 @@ const initialArticles = [
         collapsed: false
     }
 ];
+/* ЗАГРУЗКА СОХРАНЁННЫХ ПУБЛИКАЦИЙ */
 
+try {
+    const savedArticles = JSON.parse(localStorage.getItem('quietBirdsArticles'));
+
+    if (Array.isArray(savedArticles) && savedArticles.every(function (article) {
+        return article &&
+            typeof article.title === 'string' &&
+            typeof article.text === 'string' &&
+            typeof article.text2 === 'string' &&
+            typeof article.tags === 'string' &&
+            Number.isSafeInteger(article.likes) &&
+            article.likes >= 0 &&
+            ['', 'title-screen.png', 'main-menu.png', 'mission-select.png',
+                'settings.png', 'gameplay.png', 'level-design.png'].includes(article.image1) &&
+            ['', 'title-screen.png', 'main-menu.png', 'mission-select.png',
+                'settings.png', 'gameplay.png', 'level-design.png'].includes(article.image2);
+    })) {
+        initialArticles = savedArticles;
+    }
+} catch (error) {
+    console.error('Ошибка загрузки публикаций', error);
+}
 
 /* 02 | ПЕРЕКЛЮЧЕНИЕ ТЕМЫ */
 
@@ -62,7 +84,11 @@ themeToggle.addEventListener('click', function () {
 /* 03 | ДИНАМИЧЕСКИЙ РЕНДЕРИНГ */
 
 const postsContainer = document.getElementById('postsContainer');
-
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 function renderArticles(articlesArray) {
     postsContainer.innerHTML = '';
 
@@ -75,37 +101,37 @@ function renderArticles(articlesArray) {
         const articleHtml = `
             <article class="${article.collapsed ? 'is-collapsed' : ''}">
                 <header>
-                    <h3>${article.title}</h3>
+                    <h3>${escapeHtml(article.title)}</h3>
                     <p>Опубликовано:
-                        <time datetime="${article.isoDate}">
-                            ${article.date}
+                       <time datetime="${escapeHtml(article.isoDate)}">
+                          ${escapeHtml(article.date)}
                         </time>
                     </p>
                 </header>
 
-                <p>${article.text}</p>
-                <p>${article.text2}</p>
-
+                <p>${escapeHtml(article.text)}</p>
+                <p>${escapeHtml(article.text2)}</p>
+${article.image1 && article.image2 ? `
                 <div class="article-gallery">
                     <figure>
-                        <img src="assets/images/${article.image1}"
-                             alt="${article.caption1}">
-                        <figcaption>${article.caption1}</figcaption>
+                       <img src="assets/images/${escapeHtml(article.image1)}"
+    alt="${escapeHtml(article.caption1)}">
+<figcaption>${escapeHtml(article.caption1)}</figcaption>
                     </figure>
 
                     <figure>
-                        <img src="assets/images/${article.image2}"
-                             alt="${article.caption2}">
-                        <figcaption>${article.caption2}</figcaption>
+                        <img src="assets/images/${escapeHtml(article.image2)}"
+    alt="${escapeHtml(article.caption2)}">
+<figcaption>${escapeHtml(article.caption2)}</figcaption>
                     </figure>
                 </div>
-
+` : ''}
                 <footer>
-                    <p>Теги: ${article.tags}</p>
+                   <p>Теги: ${escapeHtml(article.tags)}</p>
 
                     <div class="article-controls">
                         <button class="like-button" type="button">
-                            ♥ Лайки: ${article.likes}
+                          ♥ Лайки: ${escapeHtml(article.likes)}
                         </button>
                         <button class="collapse-button" type="button">
                             ${article.collapsed ? 'Развернуть' : 'Свернуть'}
@@ -154,4 +180,46 @@ searchInput.addEventListener('input', function (event) {
     });
 
     renderArticles(filteredArticles);
+});
+/* 05 | ДОБАВЛЕНИЕ ПУБЛИКАЦИЙ */
+
+const addArticleForm = document.getElementById('addArticleForm');
+
+addArticleForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const title = document.getElementById('postTitle').value.trim();
+    const text = document.getElementById('postText').value.trim();
+    const tags = document.getElementById('postTags').value.trim();
+
+    if (!title || !text) {
+        alert('Заполните заголовок и текст статьи');
+        return;
+    }
+
+    const now = new Date();
+
+    const newArticle = {
+        id: Date.now(),
+        title: title,
+        date: now.toLocaleDateString('ru-RU', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        }),
+        isoDate: now.toISOString().slice(0, 10),
+        text: text,
+        text2: '',
+        tags: tags,
+        image1: '',
+        image2: '',
+        likes: 0,
+        collapsed: false
+    };
+
+    initialArticles.unshift(newArticle);
+    localStorage.setItem('quietBirdsArticles', JSON.stringify(initialArticles));
+    searchInput.value = '';
+    renderArticles(initialArticles);
+    addArticleForm.reset();
 });
